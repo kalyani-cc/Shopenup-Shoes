@@ -1,6 +1,10 @@
 "use client";
 
-import { formatProductPrice } from "@/lib/util/product-helpers";
+import Image from "next/image";
+import {
+  formatProductPrice,
+  getLineItemVariantLabel,
+} from "@/lib/util/product-helpers";
 import { convertToLocale } from "@/lib/util/money";
 import type { HttpTypes } from "@shopenup/types";
 
@@ -32,14 +36,45 @@ export default function CheckoutOrderSummary({ cart }: CheckoutOrderSummaryProps
         {items.map((item) => {
           const unitPrice = item.unit_price ?? 0;
           const lineTotal = unitPrice * item.quantity;
-          const title = item.product_title || item.title || "Product";
+          const title =
+            item.product_title ||
+            item.title ||
+            item.variant?.product?.title ||
+            "Product";
+          const thumbnail =
+            item.thumbnail ||
+            item.variant?.product?.thumbnail ||
+            "/images/modal-product.webp";
+          const variantLabel = getLineItemVariantLabel(item);
 
           return (
             <li key={item.id} className="checkout-order-item">
-              <span className="checkout-order-item-name">
-                {title}
-                <span className="checkout-order-item-qty">× {item.quantity}</span>
-              </span>
+              <div className="checkout-order-item-main">
+                <div className="checkout-order-item-thumb">
+                  <Image
+                    src={thumbnail}
+                    alt={title}
+                    width={64}
+                    height={64}
+                    className="checkout-order-item-image"
+                    unoptimized
+                  />
+                </div>
+                <div className="checkout-order-item-info">
+                  <span className="checkout-order-item-name">
+                    {title}
+                    <span className="checkout-order-item-qty">
+                      {" "}
+                      × {item.quantity}
+                    </span>
+                  </span>
+                  {variantLabel ? (
+                    <span className="checkout-order-item-variant">
+                      {variantLabel}
+                    </span>
+                  ) : null}
+                </div>
+              </div>
               <span className="checkout-order-item-price">
                 {formatAmount(lineTotal)}
               </span>

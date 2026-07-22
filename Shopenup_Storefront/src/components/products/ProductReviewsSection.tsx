@@ -12,6 +12,31 @@ type ProductReviewsSectionProps = {
   productId: string;
 };
 
+function ReviewsHeader({
+  averageRating,
+  reviewCount,
+}: {
+  averageRating?: number;
+  reviewCount?: number;
+}) {
+  return (
+    <div className="product-reviews-header">
+      <h3 className="product-reviews-title">Customer Reviews</h3>
+      {reviewCount && reviewCount > 0 ? (
+        <p className="product-reviews-summary">
+          <ProductRatingStars
+            rating={averageRating || 0}
+            wrapperClassName="product-reviews-summary-stars"
+          />
+          <span>
+            {averageRating?.toFixed(1)} out of 5 · {formatReviewCount(reviewCount)}
+          </span>
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 export default function ProductReviewsSection({
   productId,
 }: ProductReviewsSectionProps) {
@@ -55,9 +80,10 @@ export default function ProductReviewsSection({
 
   if (loading) {
     return (
-      <section className="section-space pt-0" id="product-reviews">
+      <section className="product-reviews-section" id="product-reviews">
         <div className="container">
-          <p className="text-center mb-0">Loading reviews...</p>
+          <ReviewsHeader />
+          <p className="product-reviews-status">Loading reviews...</p>
         </div>
       </section>
     );
@@ -69,58 +95,52 @@ export default function ProductReviewsSection({
 
   if (reviewCount === 0) {
     return (
-      <section className="section-space pt-0" id="product-reviews">
+      <section className="product-reviews-section" id="product-reviews">
         <div className="container">
-          <div className="section-title">
-            <h4 className="title">Customer Reviews</h4>
-          </div>
-          <p className="mb-0">No reviews yet. Be the first to review this product.</p>
+          <ReviewsHeader />
+          <p className="product-reviews-empty">
+            No reviews yet. Be the first to review this product.
+          </p>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="section-space pt-0" id="product-reviews">
+    <section className="product-reviews-section" id="product-reviews">
       <div className="container">
-        <div className="section-title">
-          <h2 className="title">Customer Reviews</h2>
-          <p className="m-0">
-            {averageRating.toFixed(1)} out of 5 · {formatReviewCount(reviewCount)}
-          </p>
-        </div>
+        <ReviewsHeader
+          averageRating={averageRating}
+          reviewCount={reviewCount}
+        />
 
-        <div className="row">
-          <div className="col-12">
-            {reviews.map((review) => (
-              <div key={review.id} className="product-review-item mb-4">
-                <div className="product-review-top">
-                  <div className="product-review-content">
-                    <div className="product-review-name">
-                      {review.first_name} {review.last_name}
-                    </div>
-                    <ProductRatingStars
-                      rating={review.rating}
-                      wrapperClassName="product-review-icon"
-                    />
-                  </div>
-                </div>
-
-                {review.title ? (
-                  <h5 className="mb-2">{review.title}</h5>
-                ) : null}
-
-                <p className="desc mb-2">{review.content}</p>
-
-                {review.created_at ? (
-                  <small className="text-muted">
-                    {formatDate(review.created_at)}
-                  </small>
-                ) : null}
+        <ul className="product-reviews-list">
+          {reviews.map((review) => (
+            <li key={review.id} className="product-reviews-card">
+              <div className="product-reviews-card-head">
+                <span className="product-reviews-author">
+                  {review.first_name} {review.last_name}
+                </span>
+                <ProductRatingStars
+                  rating={review.rating}
+                  wrapperClassName="product-reviews-stars"
+                />
               </div>
-            ))}
-          </div>
-        </div>
+
+              {review.title ? (
+                <p className="product-reviews-card-title">{review.title}</p>
+              ) : null}
+
+              <p className="product-reviews-text">{review.content}</p>
+
+              {review.created_at ? (
+                <time className="product-reviews-date" dateTime={review.created_at}>
+                  {formatDate(review.created_at)}
+                </time>
+              ) : null}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

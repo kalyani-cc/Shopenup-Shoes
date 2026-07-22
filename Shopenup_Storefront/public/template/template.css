@@ -2797,9 +2797,9 @@ textarea.form-control-lg {
 }
 
 .form-select:focus {
-  border-color: #ffb2b2;
+  border-color: #bbffb2;
   outline: 0;
-  box-shadow: 0 0 0 .25rem hsla(0, 100%, 70%, .25)
+  box-shadow: 0 0 0 .25rem hsla(105, 96%, 79%, 0.25)
 }
 
 .form-select[multiple],
@@ -3390,7 +3390,7 @@ textarea.form-control.is-invalid {
 
 .form-select.is-invalid,
 .was-validated .form-select:invalid {
-  border-color: #f44336
+  border-color: #a7ff9f
 }
 
 .form-select.is-invalid:not([multiple]):not([size]),
@@ -3405,18 +3405,18 @@ textarea.form-control.is-invalid {
 
 .form-select.is-invalid:focus,
 .was-validated .form-select:invalid:focus {
-  border-color: #f44336;
+  border-color: #b0ffa4;
   box-shadow: 0 0 0 .25rem rgba(244, 67, 54, .25)
 }
 
 .form-check-input.is-invalid,
 .was-validated .form-check-input:invalid {
-  border-color: #f44336
+  border-color: #a2fea7
 }
 
 .form-check-input.is-invalid:checked,
 .was-validated .form-check-input:invalid:checked {
-  background-color: #f44336
+  background-color: #abfea9
 }
 
 .form-check-input.is-invalid:focus,
@@ -3639,7 +3639,7 @@ fieldset:disabled .btn {
 
 .btn-check:focus+.btn-danger,
 .btn-danger:focus {
-  box-shadow: 0 0 0 .25rem rgba(207, 57, 46, .5)
+  box-shadow: 0 0 0 .25rem rgba(188, 251, 171, 0.5)
 }
 
 .btn-check:active+.btn-danger,
@@ -3657,7 +3657,7 @@ fieldset:disabled .btn {
 .btn-danger.active:focus,
 .btn-danger:active:focus,
 .show>.btn-danger.dropdown-toggle:focus {
-  box-shadow: 0 0 0 .25rem rgba(207, 57, 46, .5)
+  box-shadow: 0 0 0 .25rem rgba(186, 250, 154, 0.5)
 }
 
 .btn-danger.disabled,
@@ -3875,7 +3875,7 @@ fieldset:disabled .btn {
 .btn-outline-primary.active:focus,
 .btn-outline-primary.dropdown-toggle.show:focus,
 .btn-outline-primary:active:focus {
-  box-shadow: 0 0 0 .25rem hsla(0, 100%, 70%, .5)
+  box-shadow: 0 0 0 .25rem hsla(109, 91%, 77%, 0.5)
 }
 
 .btn-outline-primary.disabled,
@@ -3977,7 +3977,7 @@ fieldset:disabled .btn {
 
 .btn-check:focus+.btn-outline-danger,
 .btn-outline-danger:focus {
-  box-shadow: 0 0 0 .25rem rgba(244, 67, 54, .5)
+  box-shadow: 0 0 0 .25rem rgba(140, 254, 130, 0.5)
 }
 
 .btn-check:active+.btn-outline-danger,
@@ -6382,7 +6382,7 @@ fieldset:disabled .btn {
 
 .btn-close:focus {
   outline: 0;
-  box-shadow: 0 0 0 .25rem hsla(0, 100%, 70%, .25);
+  box-shadow: 0 0 0 .25rem #6cf436;
   opacity: 1
 }
 

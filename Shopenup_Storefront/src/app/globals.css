@@ -790,6 +790,127 @@
   color: #4a7c00;
 }
 
+/* Product reviews — compact list on PDP */
+.product-reviews-section {
+  padding: 36px 0 48px;
+}
+
+.product-reviews-header {
+  margin-bottom: 20px;
+}
+
+.product-reviews-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111;
+  text-transform: none;
+}
+
+.product-reviews-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #666;
+}
+
+.product-reviews-summary-stars,
+.product-reviews-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.product-reviews-summary-stars .fa-star,
+.product-reviews-stars .fa-star {
+  font-size: 12px;
+}
+
+.product-reviews-status,
+.product-reviews-empty {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.product-reviews-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 680px;
+}
+
+.product-reviews-card {
+  padding: 14px 16px;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.product-reviews-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.product-reviews-author {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #111;
+}
+
+.product-reviews-card-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #111;
+}
+
+.product-reviews-text {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #444;
+}
+
+.product-reviews-date {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #888;
+}
+
+@media (max-width: 767px) {
+  .product-reviews-section {
+    padding: 28px 0 36px;
+  }
+
+  .product-reviews-title {
+    font-size: 16px;
+  }
+
+  .product-reviews-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
 /* Cart page — matches PDP layout, no delivery/shipment block */
 .cart-page-layout {
   align-items: flex-start;
@@ -924,6 +1045,13 @@
   border: 1px solid #ddd;
   border-radius: 4px;
   margin-bottom: 12px;
+  box-shadow: none;
+}
+
+.cart-coupon-wrap .coupon-wrap .form-control:focus {
+  border-color: #ddd;
+  box-shadow: none;
+  outline: none;
 }
 
 .cart-coupon-wrap .coupon-wrap .btn-coupon {
@@ -935,6 +1063,12 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  box-shadow: none;
+}
+
+.cart-coupon-wrap .coupon-wrap .btn-coupon:focus {
+  box-shadow: none;
+  outline: none;
 }
 
 .cart-coupon-wrap .coupon-wrap .btn-coupon:hover {
@@ -1146,6 +1280,7 @@
 .store-account-panel .form-control:focus {
   outline: none;
   border-color: #111;
+  box-shadow: none;
 }
 
 .store-password-field {
@@ -1616,9 +1751,41 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   padding: 10px 0;
   border-bottom: 1px solid #f3f3f3;
+}
+
+.checkout-order-item-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.checkout-order-item-thumb {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 6px;
+  background: #f3f3f3;
+}
+
+.checkout-order-item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.checkout-order-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 .checkout-order-item:last-child {
@@ -1629,6 +1796,12 @@
   color: #444;
   font-size: 14px;
   line-height: 1.5;
+}
+
+.checkout-order-item-variant {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .checkout-order-item-qty {
@@ -2490,6 +2663,13 @@
   border-radius: 4px;
   padding: 0 12px;
   font-size: 13px;
+  box-shadow: none;
+}
+
+.promo-code-offcanvas-form .form-control:focus {
+  border-color: #ddd;
+  box-shadow: none;
+  outline: none;
 }
 
 .promo-code-offcanvas-form .btn-coupon {
@@ -2497,6 +2677,12 @@
   line-height: 38px;
   padding: 0 16px;
   font-size: 12px;
+  box-shadow: none;
+}
+
+.promo-code-offcanvas-form .btn-coupon:focus {
+  box-shadow: none;
+  outline: none;
 }
 
 .cart-totals-wrap .cart-discount th,
@@ -2765,7 +2951,7 @@
 .myaccount-content .account-btn-danger {
   background: #fff;
   border-color: #ddd;
-  color: var(--store-error-text);
+  color: #acfe97;
 }
 
 .myaccount-content .account-btn-danger:hover:not(:disabled) {
@@ -3104,6 +3290,69 @@
   margin-top: 0;
 }
 
+.profile-account-details {
+  margin: 0 0 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #ececec;
+}
+
+.profile-account-details-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+}
+
+.profile-account-details-note {
+  margin: 0 0 20px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.profile-account-details-form .store-form-group {
+  margin-bottom: 0;
+}
+
+.profile-account-details-form .store-input,
+.profile-account-details-form .form-control {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.profile-account-details-form .store-input:focus,
+.profile-account-details-form .form-control:focus {
+  border-color: #111;
+  box-shadow: none;
+  outline: none;
+}
+
+.profile-account-details-readonly {
+  background: #f5f5f5 !important;
+  color: #666 !important;
+  cursor: not-allowed;
+}
+
+.profile-account-details-readonly:focus {
+  border-color: #ddd !important;
+}
+
+.profile-account-details-actions {
+  margin-top: 24px;
+}
+
+.profile-account-details-message {
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+
 .profile-addresses .profile-address-form-title {
   font-size: 18px;
   font-weight: 600;
@@ -3129,7 +3378,7 @@
 
 .profile-addresses .single-input-item input.is-invalid,
 .profile-addresses .single-input-item select.is-invalid {
-  border-color: var(--store-invalid-border);
+  border-color: #acfe97;
 }
 
 .profile-addresses .profile-address-list {
@@ -4434,7 +4683,9 @@ only screen and (min-width: 992px) and (max-width: 1199px) {
 }
 
 .profile-password-reset {
-  border-color: #e5e5e5 !important;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 
@@ -6849,7 +7100,7 @@ only screen and (min-width: 992px) and (max-width: 1199px) {
 }
 
 .shop-view-btn.is-active {
-  background: var(--shop-accent);
+  background: #4ade80;
   color: #fff;
 }
 
@@ -7306,8 +7557,8 @@ only screen and (min-width: 992px) and (max-width: 1199px) {
 .site-layout .account-btn-danger:hover:not(:disabled),
 .modal .btn-danger:hover {
   color: #fff !important;
-  background-color: var(--store-hover-accent) !important;
-  border-color: var(--store-hover-accent) !important;
+  background-color: #fff !important;
+  border-color: transparent !important;
 }
 
 .site-layout .btn-outline-danger {
@@ -7384,11 +7635,11 @@ only screen and (min-width: 992px) and (max-width: 1199px) {
 .site-layout .text-pink-500,
 .site-layout .text-pink-600,
 .site-layout .text-pink-700,
-.site-layout .bg-pink-50,
-.site-layout .bg-pink-100,
-.site-layout .bg-pink-500,
-.site-layout .border-pink-200,
-.site-layout .border-pink-500 {
+.site-layout .bg-green-50,
+.site-layout .bg-green-100,
+.site-layout .bg-green-100,
+.site-layout .border-green-200,
+.site-layout .border-green-200 {
   color: var(--store-error-text) !important;
   background-color: var(--store-error-bg) !important;
   border-color: var(--store-error-border) !important;
@@ -7425,6 +7676,48 @@ only screen and (min-width: 992px) and (max-width: 1199px) {
   background-color: #000 !important;
   border-color: #000 !important;
   color: #fff !important;
+}
+
+/* Neutral focus styles — override template pink focus rings */
+.site-layout .form-control:focus,
+.site-layout .form-select:focus,
+.offcanvas .form-control:focus,
+.offcanvas .form-select:focus,
+.modal .form-control:focus,
+.modal .form-select:focus,
+.promo-code-offcanvas-form .form-control:focus,
+.coupon-wrap .form-control:focus,
+.cart-coupon-wrap .coupon-wrap .form-control:focus,
+.checkout-page-coupon-wrap .form-control:focus {
+  border-color: #ddd !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.site-layout .btn:focus,
+.site-layout .btn-coupon:focus,
+.offcanvas .btn:focus,
+.offcanvas .btn-coupon:focus,
+.promo-code-offcanvas-form .btn-coupon:focus,
+.coupon-wrap .btn-coupon:focus,
+.cart-coupon-wrap .coupon-wrap .btn-coupon:focus,
+.checkout-page-coupon-wrap .btn-coupon:focus {
+  box-shadow: none !important;
+  outline: none;
+}
+
+.site-layout .form-check-input:focus,
+.offcanvas .form-check-input:focus,
+.modal .form-check-input:focus {
+  border-color: #ddd !important;
+  box-shadow: none !important;
+}
+
+.site-layout .accordion-button:focus,
+.offcanvas .accordion-button:focus,
+.modal .accordion-button:focus {
+  border-color: #ddd !important;
+  box-shadow: none !important;
 }
 
 

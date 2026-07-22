@@ -29,15 +29,15 @@ export default function ProfilePasswordReset() {
   };
 
   return (
-    <div className="profile-password-reset mt-4 pt-4 border-top">
-      <h4 className="mb-2">Password</h4>
-      <p className="mb-3">
+    <div className="profile-password-reset">
+      <h4 className="profile-account-details-title">Password</h4>
+      <p className="profile-account-details-note">
         Change your password to keep your account secure. We&apos;ll email you a
         secure reset link.
       </p>
       <button
         type="button"
-        className="account-btn account-btn-outline"
+        className="store-btn-primary"
         onClick={handleReset}
         disabled={isPending}
       >
@@ -45,7 +45,7 @@ export default function ProfilePasswordReset() {
       </button>
       {message ? (
         <p
-          className={`mt-3 mb-0 ${
+          className={`profile-account-details-message ${
             isSuccess ? "auth-form-success" : "auth-form-error"
           }`}
         >

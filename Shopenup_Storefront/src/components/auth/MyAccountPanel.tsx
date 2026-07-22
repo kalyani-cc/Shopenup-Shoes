@@ -10,6 +10,7 @@ import StorePageShell from "@/components/layout/StorePageShell";
 import ProfileOrders from "@/modules/profile/components/ProfileOrders";
 import ProfileAddresses from "@/modules/profile/components/ProfileAddresses";
 import ProfilePasswordReset from "@/modules/profile/components/ProfilePasswordReset";
+import ProfileAccountDetails from "@/modules/profile/components/ProfileAccountDetails";
 
 type AccountTabParam = "orders" | "addresses";
 
@@ -179,18 +180,7 @@ export default function MyAccountPanel() {
                   From your account dashboard you can view your orders, manage
                   your addresses, and update your account details.
                 </p>
-                <dl className="store-meta-list">
-                  <div>
-                    <dt>Email</dt>
-                    <dd>{customer.email}</dd>
-                  </div>
-                  {customer.phone ? (
-                    <div>
-                      <dt>Phone</dt>
-                      <dd>{customer.phone}</dd>
-                    </div>
-                  ) : null}
-                </dl>
+                <ProfileAccountDetails customer={customer} />
                 <ProfilePasswordReset />
               </div>
             </div>
